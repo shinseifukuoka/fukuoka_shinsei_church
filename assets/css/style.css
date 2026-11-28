@@ -746,3 +746,25 @@ a.c-linklist__item:hover { background: #EEF2F6; }
 .p-activity__time { margin: -6px 0 10px; font-size: .9rem; font-weight: 700; color: var(--c-blue); }
 .p-activity .c-heading { font-size: 1.15rem; }
 .l-main > .c-grid { margin-bottom: 24px; }
+
+/* 証し集（クリックで開くアコーディオン） */
+.c-testimony { border-bottom: 1px solid var(--c-border); }
+.c-testimony:last-child { border-bottom: 0; }
+.c-testimony__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px 32px 16px 0; position: relative; cursor: pointer; list-style: none; }
+.c-testimony__head::-webkit-details-marker { display: none; }
+.c-testimony__head::after { content: '＋'; position: absolute; right: 4px; top: 16px; color: var(--c-blue); font-weight: 700; }
+.c-testimony[open] .c-testimony__head::after { content: '－'; }
+.c-testimony__title { font-family: var(--ff-serif); font-size: 1.12rem; font-weight: 700; color: var(--c-navy); }
+.c-testimony__who { font-size: .86rem; color: #64748B; }
+.c-testimony__body { padding: 0 0 22px; }
+.c-testimony__body p { margin: 0 0 .9em; line-height: 1.95; }
+.c-testimony__note { margin-top: 8px; font-size: .86rem; color: #64748B; }
+
+/* 写真ギャラリー（道順・活動・宣教の歩み） */
+.c-gallery { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); margin-top: 14px; }
+.c-gallery__item { margin: 0; }
+.c-gallery__item img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: var(--c-bg); }
+.c-gallery__item figcaption { margin-top: 4px; font-size: .82rem; color: #64748B; line-height: 1.5; }
+.c-gallery--s { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.c-gallery--s .c-gallery__item--wide { grid-column: 1 / -1; }
+.c-gallery--s .c-gallery__item--wide img { aspect-ratio: 30 / 13; }

@@ -26,6 +26,7 @@ const NAV = [
     children: [
       { id: 'about-top',      label: '教会について',   path: 'about/' },
       { id: 'about-history',  label: '歩みと証し',     path: 'about/history.html' },
+      { id: 'about-testimony', label: '証し集',       path: 'about/testimony.html' },
       { id: 'about-staff',    label: '牧師・スタッフ', path: 'about/staff.html' },
       { id: 'about-facility', label: '会堂案内',       path: 'about/facility.html' },
     ],
