@@ -23,6 +23,19 @@
     location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
   }
 
+  /* ---------- 文字サイズ（ご高齢の方向け）----------
+     標準 → 大 → 特大 の3段階。選んだサイズはこの端末に保存され、次回も同じ大きさで表示 */
+  const FS = [{ k: '', label: '標準' }, { k: 'l', label: '大' }, { k: 'xl', label: '特大' }];
+  const fsGet = () => { try { return localStorage.getItem('font-size') || ''; } catch (e) { return ''; } };
+  const fsApply = (k) => {
+    if (k) document.documentElement.dataset.fs = k; else delete document.documentElement.dataset.fs;
+    try { k ? localStorage.setItem('font-size', k) : localStorage.removeItem('font-size'); } catch (e) {}
+    const cur = FS.find((f) => f.k === k) || FS[0];
+    document.querySelectorAll('.js-fontsize-label').forEach((el) => { el.textContent = cur.label; });
+    document.querySelectorAll('[data-fs-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fsSet === k)));
+  };
+  if (fsGet()) document.documentElement.dataset.fs = fsGet();
+
   /* ---------- helpers ---------- */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -80,6 +93,8 @@
     <div class="l-drawer-overlay js-drawer-close"></div>
     <aside class="l-drawer" id="drawer" aria-label="モバイルメニュー">
       <div class="l-drawer__head">${SITE.name}</div>
+      <div class="l-drawer__fs" role="group" aria-label="文字の大きさ"><span>文字の大きさ</span>
+        ${FS.map((f) => `<button type="button" data-fs-set="${f.k}" class="l-drawer__fs-btn l-drawer__fs-btn--${f.k || 'm'}">${f.label}</button>`).join('')}</div>
       <ul class="l-drawer__list">${drawerHtml}</ul>
       <div class="l-drawer__foot">${lineBtn('c-btn--block', 'LINE友だち追加・相談')}
         <a href="tel:${SITE.tel}" class="c-btn c-btn--outline c-btn--block">📞 ${SITE.tel}</a></div>
@@ -104,6 +119,9 @@
         <p class="l-footer__copy">© ${SITE.nameEn}. All Rights Reserved.</p>
       </div>
     </footer>
+    <button type="button" class="c-fs-open js-fontsize" aria-label="文字の大きさを変える（標準・大・特大）">
+      <span class="c-fs-open__icon" aria-hidden="true">あ<b>あ</b></span>文字サイズ<span class="c-fs-open__val js-fontsize-label">標準</span>
+    </button>
     <nav class="l-floatbar" aria-label="クイックメニュー">
       <a href="${url('access/')}" class="l-floatbar__btn l-floatbar__btn--map"><span>📍</span>アクセス</a>
       ${SITE.lineUrl ? `<a ${ext(SITE.lineUrl)} class="l-floatbar__btn l-floatbar__btn--line"><span>💬</span>LINE相談</a>`
@@ -147,6 +165,14 @@
   toggle.addEventListener('click', () => setDrawer(!body.classList.contains('is-drawer-open')));
   $$('.js-drawer-close, .l-drawer a').forEach((el) => el.addEventListener('click', () => setDrawer(false)));
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setDrawer(false));
+
+  // 文字サイズ：ヘッダーのボタンは押すたびに 標準→大→特大→標準、メニュー内は直接選択
+  $$('.js-fontsize').forEach((b) => b.addEventListener('click', () => {
+    const i = FS.findIndex((f) => f.k === fsGet());
+    fsApply(FS[(i + 1) % FS.length].k);
+  }));
+  $$('[data-fs-set]').forEach((b) => b.addEventListener('click', () => fsApply(b.dataset.fsSet)));
+  fsApply(fsGet());
 
   const totop = $('.js-totop');
   window.addEventListener('scroll', () => totop.classList.toggle('is-show', scrollY > 400), { passive: true });

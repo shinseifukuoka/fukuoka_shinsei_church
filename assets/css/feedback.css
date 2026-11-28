@@ -6,9 +6,9 @@
 
 /* 열기 버튼 */
 .c-fb-open {
-  position: fixed; left: 20px; bottom: 24px; z-index: 1450;
+  position: fixed; left: 20px; bottom: 78px; z-index: 1450;   /* 文字サイズボタンの上に配置 */
   padding: 10px 16px; border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--c-gold); color: #fff; font-size: .84rem; font-weight: 700;
+  background: var(--c-gold); color: #fff; font-size: 13px; font-weight: 700;
   box-shadow: var(--shadow-m);
 }
 .c-fb-open:hover { filter: brightness(1.05); }
@@ -60,7 +60,7 @@
 
 @media (max-width: 768px) {
   /* 모바일: 의견 버튼은 왼쪽, 맨 위로 버튼은 오른쪽 — 서로 겹치지 않게 */
-  .c-fb-open { left: 12px; right: auto; bottom: calc(76px + env(safe-area-inset-bottom)); padding: 8px 12px; font-size: .76rem; }
+  .c-fb-open { left: 12px; right: auto; bottom: calc(124px + env(safe-area-inset-bottom)); padding: 8px 12px; font-size: 12px; }
 }
 
 

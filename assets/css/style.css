@@ -43,6 +43,9 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+/* 文字サイズ切替（layout.js が html に data-fs を付ける）— rem 指定の文字がすべて拡大 */
+html[data-fs="l"]  { font-size: 115%; }
+html[data-fs="xl"] { font-size: 130%; }
 body {
   background: var(--c-bg);
   color: var(--c-text);
@@ -75,7 +78,13 @@ table { border-collapse: collapse; width: 100%; }
   margin: 0 auto; padding: 0 20px;
   display: flex; align-items: center; justify-content: space-between;
 }
+.l-header__logo { flex-shrink: 0; }
 .l-header__logo img { height: 44px; width: auto; }
+.l-drawer__fs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--c-border); font-size: 14px; font-weight: 700; color: var(--c-navy); }
+.l-drawer__fs > span { width: 100%; }
+.l-drawer__fs-btn { flex: 1; min-height: 44px; border: 2px solid var(--c-border); border-radius: 8px; background: #fff; color: var(--c-navy); font-weight: 700; cursor: pointer; }
+.l-drawer__fs-btn--m { font-size: 15px; } .l-drawer__fs-btn--l { font-size: 18px; } .l-drawer__fs-btn--xl { font-size: 21px; }
+.l-drawer__fs-btn[aria-pressed="true"] { border-color: var(--c-navy); background: var(--c-navy); color: #fff; }
 .l-header__toggle {
   display: none; position: relative; z-index: 3000;
   width: 44px; height: 44px; margin-right: -8px; background: none; border: 0; cursor: pointer;  /* タップ領域 44px */
@@ -97,7 +106,7 @@ table { border-collapse: collapse; width: 100%; }
 .l-gnav__item { position: relative; display: flex; }
 .l-gnav__link {
   display: flex; align-items: center; padding: 0 12px; position: relative;
-  color: var(--c-text-body); font-size: .94rem; font-weight: 500; text-decoration: none;
+  color: var(--c-text-body); font-size: 15px; font-weight: 500; text-decoration: none;  /* ヘッダーは文字サイズ切替の対象外（はみ出し防止） */
 }
 .l-gnav__link:hover { color: var(--c-blue); }
 .l-gnav__link.is-current { color: var(--c-navy); font-weight: 700; }
@@ -532,11 +541,13 @@ a.c-linklist__item:hover { background: #EEF2F6; }
 /* home hero */
 .p-hero--home {
   min-height: 460px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: url('../img/hero/hero-top.webp') center / cover;
+  background: url('../img/hero/hero-top.webp') 45% 6% / cover;   /* PC：十字架が切れない位置 */
 }
-.p-hero--home::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 30, 54, .28), rgba(15, 30, 54, .38) 50%, rgba(15, 30, 54, .75)); }
-.p-hero--home .p-hero__title { font-family: var(--ff-sans); font-size: 2.4rem; letter-spacing: -.01em; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
-.p-hero--home .p-hero__lead { font-size: 1.06rem; font-weight: 600; color: #F8FAFC; margin-bottom: 26px; text-shadow: 0 2px 6px rgba(0, 0, 0, .7); }
+/* 写真全体には暗いフィルターをかけず、文字の後ろにだけ影をつけて読みやすくする */
+.p-hero--home .p-hero__title { font-family: var(--ff-sans); font-size: 2.4rem; letter-spacing: -.01em;
+  text-shadow: 0 1px 2px rgba(10, 22, 40, .55), 0 2px 8px rgba(10, 22, 40, .45), 0 0 26px rgba(10, 22, 40, .45); }
+.p-hero--home .p-hero__lead { font-size: 1.06rem; font-weight: 700; color: #fff; margin-bottom: 26px;
+  text-shadow: 0 1px 2px rgba(10, 22, 40, .6), 0 1px 6px rgba(10, 22, 40, .5), 0 0 18px rgba(10, 22, 40, .45); }
 
 /* home — quick cards */
 .p-home-quick { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); margin-bottom: 28px; }
@@ -652,7 +663,7 @@ a.c-linklist__item:hover { background: #EEF2F6; }
   .p-hero { padding: 40px 20px; }
   .p-hero--photo { padding: 56px 20px; }
   .p-hero__title { font-size: 1.75rem; }
-  .p-hero--home { min-height: 360px; }
+  .p-hero--home { min-height: 360px; background-position: 45% 30%; }
   .p-hero--home .p-hero__title { font-size: 1.6rem; }
   .p-hero--home .c-btn-group { flex-direction: column; width: 100%; }
   .p-home-quick, .p-home-access, .p-access-route, .p-facility__features { grid-template-columns: 1fr; }
@@ -679,4 +690,23 @@ a.c-linklist__item:hover { background: #EEF2F6; }
   .c-photo-tile figcaption { padding: 7px 9px; font-size: .78rem; }
   .c-lightbox__prev, .c-lightbox__next { top: auto; bottom: 16px; transform: none; }
   .p-shokudo-info { grid-template-columns: 90px 1fr; font-size: .92rem; }
+}
+
+
+/* 文字サイズ切替ボタン（左下に固定。「ご意見・修正依頼」ボタンがあるときはその下）
+   ボタン自体は px 指定なので、文字を大きくしてもボタンの大きさは変わらない */
+.c-fs-open {
+  position: fixed; left: 20px; bottom: 24px; z-index: 1450;
+  display: flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: 6px 8px 6px 14px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--c-navy); color: #fff; font-size: 14px; font-weight: 700; line-height: 1;
+  box-shadow: var(--shadow-m);
+}
+.c-fs-open:hover { filter: brightness(1.15); }
+.c-fs-open__icon { font-family: var(--ff-serif); font-size: 13px; }
+.c-fs-open__icon b { font-size: 19px; }
+.c-fs-open__val { min-width: 3.2em; padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--c-navy); font-size: 14px; text-align: center; }
+@media (max-width: 768px) {
+  .c-fs-open { left: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 40px; padding: 4px 5px 4px 12px; font-size: 13px; }
+  .c-fs-open__val { padding: 5px 9px; font-size: 13px; }
 }
