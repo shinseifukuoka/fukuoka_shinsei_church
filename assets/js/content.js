@@ -243,6 +243,13 @@
       if (s.exists() && (s.data().accounts || []).length) R.offering(s.data());
     });
   }
+  // 行事予定（管理画面「📅 行事予定」）— 1件でも登録があれば config.js の EVENTS の代わりに表示
+  if (R.events && $('.js-events')) {
+    await safe(null, async () => {
+      const snap = await getDocs(query(collection(db, 'events'), where('date', '>=', today()), orderBy('date'), limit(6)));
+      if (!snap.empty) R.events(snap.docs.map((d) => d.data()));
+    });
+  }
 
   /* ==========================================================================
      宣教ニュース・祈りの課題

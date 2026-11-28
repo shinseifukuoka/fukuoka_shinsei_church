@@ -167,6 +167,7 @@ CSS나 JS를 수정했는데 스마트폰에서 예전 화면이 보이면, 모�
 | `morning` | `YYYY-MM-DD` | 새벽기도 본문 `{date, bible}` |
 | `missionNews` | 자동 ID | 선교 소식 `{date, missionary, title, body, prayer, image}` |
 | `people` | 자동 ID | 인물 소개 `{page, group, order, role, name, sub, field, title, quote, quoteRef, body, image, draft}` |
+| `events` | 자동 ID | 행사 예정 `{date, title, note}` |
 | `settings` | `offering` / `shokudo` | 헌금 계좌 · 식당 소개문과 이용 안내 |
 | `feedback` | 자동 ID | 교회원 의견 |
 

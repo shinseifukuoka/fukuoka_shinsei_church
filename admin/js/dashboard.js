@@ -73,7 +73,7 @@ ADMIN.register({
       const btn = e.currentTarget; const msg = el.querySelector('.js-backup-msg');
       btn.disabled = true;
       try {
-        const cols = ['bulletins', 'sermons', 'morning', 'shokudo', 'album', 'missionNews', 'people', 'settings', 'feedback'];
+        const cols = ['bulletins', 'sermons', 'morning', 'events', 'shokudo', 'album', 'missionNews', 'people', 'settings', 'feedback'];
         const out = { exportedAt: new Date().toISOString(), by: A.user.email, data: {} };
         for (const c of cols) {
           msg.textContent = `読み込み中… ${c}`;

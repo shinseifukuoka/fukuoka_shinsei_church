@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Firestore security rules  (v2026-10-25 : 3 admins / email verification required)
+// Firestore security rules  (v2026-11-29 : events added / 3 admins / email verification required)
 // Firebase console > Firestore Database > Rules : delete everything, paste this, then Publish.
 // - Anyone : read public content (bulletins, shokudo, album) / create feedback only
 // - Admins : write public content, read & manage feedback
@@ -62,6 +62,10 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     match /people/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /events/{id} {
       allow read: if true;
       allow write: if isAdmin();
     }

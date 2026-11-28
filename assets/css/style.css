@@ -185,20 +185,6 @@ table { border-collapse: collapse; width: 100%; }
 .l-footer__copy { font-size: .75rem; color: #6B7280; margin-top: 6px; }
 
 /* floating bar (SP only) */
-.l-floatbar {
-  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500;
-  grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, .98); border-top: 1px solid var(--c-border);
-  box-shadow: 0 -3px 12px rgba(0, 0, 0, .06);
-}
-.l-floatbar__btn {
-  display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 6px;
-  font-size: .72rem; font-weight: 700; line-height: 1.3; text-decoration: none;
-}
-.l-floatbar__btn--map { background: #EEF2F6; color: var(--c-navy); }
-.l-floatbar__btn--line { background: var(--c-line); color: #fff; }
-.l-floatbar__btn--tel { background: var(--c-navy); color: #fff; }
-.l-floatbar__btn--yt { background: #FFF1F0; color: var(--c-yt); }
 
 /* 3. Component ============================================================= */
 
@@ -642,11 +628,9 @@ a.c-linklist__item:hover { background: #EEF2F6; }
 }
 @media (max-width: 768px) {
   :root { --header-h: 60px; }
-  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .l-header__inner { padding: 0 16px; }
   .l-header__logo img { height: 38px; }
-  .l-floatbar { display: grid; }
-  .c-totop { bottom: 80px; }
+  .c-totop { right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); }
   .l-main { margin-top: 28px; padding: 0 16px; }
 
   .c-card { padding: 26px 20px; }
@@ -707,6 +691,58 @@ a.c-linklist__item:hover { background: #EEF2F6; }
 .c-fs-open__icon b { font-size: 19px; }
 .c-fs-open__val { min-width: 3.2em; padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--c-navy); font-size: 14px; text-align: center; }
 @media (max-width: 768px) {
-  .c-fs-open { left: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 40px; padding: 4px 5px 4px 12px; font-size: 13px; }
+  .c-fs-open { left: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); min-height: 40px; padding: 4px 5px 4px 12px; font-size: 13px; }
   .c-fs-open__val { padding: 5px 9px; font-size: 13px; }
 }
+
+/* 礼拝・集会ページ：時間表を「日曜・平日・早朝」に分けて表示 */
+.c-schedule__group { margin: 22px 0 6px; padding-left: 10px; border-left: 4px solid var(--c-gold); font-size: 1rem; color: var(--c-navy); }
+.c-schedule__group:first-child { margin-top: 8px; }
+
+/* スマホ：左下の固定ボタン（文字サイズ・ご意見）にフッターの文字が隠れないよう余白 */
+@media (max-width: 768px) {
+  .l-footer { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+}
+
+/* SNS アイコン（フッター・メニュー・ページ内）
+   色は控えめに：白地＋細い枠線、アイコンだけ少し色味を残す。フッターは淡いグレー */
+.c-sns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.c-sns__link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px;
+  border: 1px solid var(--c-border); border-radius: 999px; background: #fff;
+  color: var(--c-navy); font-size: 13px; font-weight: 700; text-decoration: none; transition: border-color .2s, background .2s;
+}
+.c-sns__link svg { width: 18px; height: 18px; flex-shrink: 0; opacity: .85; }
+.c-sns__link--line svg { color: #3C9D6B; }
+.c-sns__link--youtube svg { color: #C2524A; }
+.c-sns__link--facebook svg { color: #4C6FA8; }
+.c-sns__link--instagram svg { color: #A0577F; }
+.c-sns__link:hover { border-color: var(--c-navy); background: var(--c-bg); }
+.c-sns--footer { margin: 14px 0 6px; }
+.c-sns--footer .c-sns__link { width: 40px; height: 40px; padding: 0; justify-content: center; border-color: rgba(255, 255, 255, .18); background: transparent; }
+.c-sns--footer .c-sns__link svg { width: 20px; height: 20px; color: #CBD5E1; opacity: 1; }
+.c-sns--footer .c-sns__link:hover { border-color: rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .06); }
+.c-sns--footer .c-sns__link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.c-sns--drawer { margin-top: 4px; }
+.c-sns--block { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--c-border); }
+.c-sns--block::before { content: 'SNSでも発信しています'; display: block; width: 100%; margin-bottom: 2px; text-align: center; font-size: 12px; color: #64748B; }
+
+/* 行事予定（ホーム「今後の予定」） */
+.p-home-events { margin-bottom: 28px; }
+.c-events { display: grid; gap: 0; }
+.c-events__row { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--c-border); }
+.c-events__row:last-child { border-bottom: 0; }
+.c-events__date { flex-shrink: 0; min-width: 7.5em; font-weight: 700; color: var(--c-blue); }
+.c-events__body { display: grid; gap: 2px; }
+.c-events__body b { color: var(--c-navy); }
+.c-events__body small { color: #64748B; font-size: .86rem; }
+@media (max-width: 768px) {
+  .c-events__row { flex-direction: column; gap: 2px; }
+}
+
+.c-profile__career { margin-top: 18px; padding: 14px 16px; border-radius: var(--radius-s); background: var(--c-bg); font-size: .92rem; }
+.p-mission-revival__img { margin: 0 0 18px; border-radius: var(--radius-s); overflow: hidden; }
+.p-mission-revival__img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.p-activity__time { margin: -6px 0 10px; font-size: .9rem; font-weight: 700; color: var(--c-blue); }
+.p-activity .c-heading { font-size: 1.15rem; }
+.l-main > .c-grid { margin-bottom: 24px; }

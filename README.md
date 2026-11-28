@@ -7,7 +7,7 @@
 | 하고 싶은 일 | 수정할 파일 |
 |---|---|
 | **주보 · 암송성구 · 설교 · 새벽기도 · 식당 일정/안내 · 앨범 · 선교 소식 · 목사·스태프·선교사 소개 · 헌금 계좌** | **관리 화면 `/admin/`** (코드 수정 불필요) → [`docs/ADMIN_SETUP.md`](docs/ADMIN_SETUP.md) |
-| 전화번호 · LINE · YouTube · 지도 링크 | `assets/js/config.js` → `SITE` |
+| 전화번호 · LINE · YouTube · Facebook · Instagram · 지도 링크 | `assets/js/config.js` → `SITE` (비워 두면 아이콘이 숨겨짐) |
 | 예배 시간 변경 | `assets/js/config.js` → `SCHEDULE` |
 | 메뉴 추가·순서 변경 | `assets/js/config.js` → `NAV` |
 

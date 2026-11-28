@@ -60,7 +60,7 @@
 
 @media (max-width: 768px) {
   /* 모바일: 의견 버튼은 왼쪽, 맨 위로 버튼은 오른쪽 — 서로 겹치지 않게 */
-  .c-fb-open { left: 12px; right: auto; bottom: calc(124px + env(safe-area-inset-bottom)); padding: 8px 12px; font-size: 12px; }
+  .c-fb-open { left: 12px; right: auto; bottom: calc(64px + env(safe-area-inset-bottom)); padding: 8px 12px; font-size: 12px; }
 }
 
 

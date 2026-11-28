@@ -75,6 +75,22 @@
     return `<li><a href="${url(item.path)}" class="l-drawer__link${self ? ' is-current' : ''}">${item.label}</a></li>${kids}`;
   }).join('');
 
+  /* SNS アイコン — config.js の URL が空のものは表示しない */
+  const ICON = {
+    line: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-5.9c1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3zM8.3 13.6H6.4a.5.5 0 0 1-.5-.5V9.3a.5.5 0 0 1 1 0v3.3h1.4a.5.5 0 0 1 0 1zm2-.5a.5.5 0 0 1-1 0V9.3a.5.5 0 0 1 1 0v3.8zm4.6 0a.5.5 0 0 1-.9.3l-1.9-2.6v2.3a.5.5 0 0 1-1 0V9.3a.5.5 0 0 1 .9-.3l1.9 2.6V9.3a.5.5 0 0 1 1 0v3.8zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9.3c0-.3.2-.5.5-.5h1.9a.5.5 0 0 1 0 1h-1.4v.9H18z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>',
+  };
+  const SNS = [
+    { k: 'line', label: 'LINE', url: SITE.lineUrl },
+    { k: 'youtube', label: 'YouTube', url: SITE.youtubeUrl },
+    { k: 'facebook', label: 'Facebook', url: SITE.facebookUrl },
+    { k: 'instagram', label: 'Instagram', url: SITE.instagramUrl },
+  ].filter((x) => x.url);
+  const snsHtml = (cls = '') => (SNS.length ? `<ul class="c-sns ${cls}">${SNS.map((x) =>
+    `<li><a ${ext(x.url)} class="c-sns__link c-sns__link--${x.k}" aria-label="${x.label}（新しいタブで開きます）">${ICON[x.k]}<span>${x.label}</span></a></li>`).join('')}</ul>` : '');
+
   const lineBtn = (cls, label) => (SITE.lineUrl ? `<a ${ext(SITE.lineUrl)} class="c-btn c-btn--line ${cls}">${label}</a>` : '');
 
   body.insertAdjacentHTML('afterbegin', `
@@ -97,7 +113,8 @@
         ${FS.map((f) => `<button type="button" data-fs-set="${f.k}" class="l-drawer__fs-btn l-drawer__fs-btn--${f.k || 'm'}">${f.label}</button>`).join('')}</div>
       <ul class="l-drawer__list">${drawerHtml}</ul>
       <div class="l-drawer__foot">${lineBtn('c-btn--block', 'LINE友だち追加・相談')}
-        <a href="tel:${SITE.tel}" class="c-btn c-btn--outline c-btn--block">📞 ${SITE.tel}</a></div>
+        <a href="tel:${SITE.tel}" class="c-btn c-btn--outline c-btn--block">📞 ${SITE.tel}</a>
+        ${snsHtml('c-sns--drawer')}</div>
     </aside>`);
 
   /* ---------- Sub navigation (하위 페이지 탭) ---------- */
@@ -116,19 +133,17 @@
         <ul class="l-footer__nav">${NAV.map((n) => `<li><a href="${url(n.path)}">${n.label}</a></li>`).join('')}</ul>
         <p class="l-footer__name">${SITE.fullName}</p>
         <p><span class="u-nowrap">${SITE.zip}</span> ${esc(SITE.address).replace(/([^\s区市町村]*\d[\d-]*)$/, '<span class="u-nowrap">$1</span>')}｜<span class="u-nowrap">TEL <a href="tel:${SITE.tel}">${SITE.tel}</a></span></p>
+        ${snsHtml('c-sns--footer')}
         <p class="l-footer__copy">© ${SITE.nameEn}. All Rights Reserved.</p>
       </div>
     </footer>
     <button type="button" class="c-fs-open js-fontsize" aria-label="文字の大きさを変える（標準・大・特大）">
       <span class="c-fs-open__icon" aria-hidden="true">あ<b>あ</b></span>文字サイズ<span class="c-fs-open__val js-fontsize-label">標準</span>
     </button>
-    <nav class="l-floatbar" aria-label="クイックメニュー">
-      <a href="${url('access/')}" class="l-floatbar__btn l-floatbar__btn--map"><span>📍</span>アクセス</a>
-      ${SITE.lineUrl ? `<a ${ext(SITE.lineUrl)} class="l-floatbar__btn l-floatbar__btn--line"><span>💬</span>LINE相談</a>`
-        : `<a href="tel:${SITE.tel}" class="l-floatbar__btn l-floatbar__btn--tel"><span>📞</span>電話</a>`}
-      <a ${ext(SITE.youtubeUrl)} class="l-floatbar__btn l-floatbar__btn--yt"><span>▶</span>礼拝中継</a>
-    </nav>
     <a href="#" class="c-totop js-totop" aria-label="ページ上部へ戻る">↑</a>`);
+
+  // ページ内の <div class="js-sns"></div> に SNS ボタンを表示
+  $$('.js-sns').forEach((el) => { el.innerHTML = snsHtml('c-sns--block'); });
 
   /* ---------- 공통 정보 바인딩 ----------
      <span data-site="tel"></span>        → 텍스트 삽입
@@ -186,7 +201,7 @@
     document.body.append(s);
   });
   const wantFeedback = typeof FEEDBACK !== 'undefined' && FEEDBACK.enabled;
-  const wantContent = !!document.querySelector('[class*="js-fs-"], .js-offering, .js-sermon-latest, .js-sermon-list, .js-morning-list');
+  const wantContent = !!document.querySelector('[class*="js-fs-"], .js-events, .js-offering, .js-sermon-latest, .js-sermon-list, .js-morning-list');
   if (wantFeedback || wantContent) {
     if (wantFeedback) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${ROOT}assets/css/feedback.css?v=${VER}">`);
     load('assets/js/firebase.js').then(() => {
@@ -199,13 +214,26 @@
      페이지 위젯 — 해당 컨테이너가 있는 페이지에서만 실행
      ========================================================================== */
 
-  // 예배 시간표 <div class="js-schedule"></div>
-  $$('.js-schedule').forEach((el) => {
-    el.innerHTML = `<ul class="c-schedule">${SCHEDULE.map((s) => `
+  // 예배 시간표
+  //   <div class="js-schedule" data-only="sunday"></div> … 日曜の礼拝だけ（トップページ用）
+  //   <div class="js-schedule" data-grouped></div>      … 日曜・平日・早朝に分けてすべて表示（礼拝・集会ページ用）
+  const GROUPS = [{ type: 'sunday', label: '💒 毎週 日曜日' }, { type: 'weekday', label: '🙏 平日の祈祷会' }, { type: 'morning', label: '🌅 早朝祈祷会' }];
+  const scheduleList = (list, dropSunday) => `<ul class="c-schedule">${list.map((s) => `
       <li class="c-schedule__row">
-        <span class="c-schedule__name"><span class="c-tag c-tag--${s.type}">${s.tag}</span>${s.name}</span>
+        <span class="c-schedule__name"><span class="c-tag c-tag--${s.type}">${s.tag}</span>${dropSunday ? s.name.replace(/（日曜）$/, '') : s.name}</span>
         <span class="c-schedule__time">${s.time}〜</span>
       </li>`).join('')}</ul>`;
+  $$('.js-schedule').forEach((el) => {
+    if (el.dataset.only) {
+      el.innerHTML = scheduleList(SCHEDULE.filter((s) => s.type === el.dataset.only), el.dataset.only === 'sunday');
+    } else if ('grouped' in el.dataset) {
+      el.innerHTML = GROUPS.map((g) => {
+        const list = SCHEDULE.filter((s) => s.type === g.type);
+        return list.length ? `<h3 class="c-schedule__group">${g.label}</h3>${scheduleList(list, g.type === 'sunday')}` : '';
+      }).join('');
+    } else {
+      el.innerHTML = scheduleList(SCHEDULE);
+    }
   });
 
   /* 아래 위젯은 먼저 config.js / weekly.js 값으로 그리고,
@@ -282,6 +310,20 @@
   });
 
   R.offering(typeof OFFERING !== 'undefined' ? OFFERING : null);
+
+  // 行事予定 <div class="js-events"></div> — 今日以降の予定を近い順に（最大6件）
+  R.events = (list) => $$('.js-events').forEach((el) => {
+    const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 日本時間
+    const items = (list || []).filter((e) => e.date >= today).sort((a, b) => (a.date < b.date ? -1 : 1)).slice(0, 6);
+    const box = el.closest('.js-events-wrap') || el;
+    box.hidden = !items.length;
+    el.innerHTML = `<ul class="c-events">${items.map((e) => `
+      <li class="c-events__row">
+        <span class="c-events__date">${fmtDate(e.date, false)}</span>
+        <span class="c-events__body"><b>${esc(e.title)}</b>${e.note ? `<small>${esc(e.note)}</small>` : ''}</span>
+      </li>`).join('')}</ul>`;
+  });
+  R.events(typeof EVENTS !== 'undefined' ? EVENTS : []);
   R.sermons(typeof SERMONS !== 'undefined' ? SERMONS : []);
   R.morning(typeof MORNING_PRAYERS !== 'undefined' ? MORNING_PRAYERS : []);
 })();

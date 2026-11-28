@@ -13,6 +13,8 @@ const SITE = {
   telPastor: '092-561-6791',
   lineUrl: 'https://lin.ee/RZqsQOM',   // LINE 공식계정 (비우면 LINE 버튼이 자동으로 숨겨짐)
   youtubeUrl: 'https://www.youtube.com/@%E7%A6%8F%E5%B2%A1%E6%96%B0%E7%94%9F%E3%82%AD%E3%83%AA%E3%82%B9%E3%83%88%E6%95%99%E4%BC%9A',
+  facebookUrl: 'https://www.facebook.com/fschristjesus/',   // 비우면 아이콘이 자동으로 숨겨짐
+  instagramUrl: '',                                         // Instagram 주소가 생기면 여기에 입력
   mapUrl: 'https://maps.app.goo.gl/bSomrzCEZq1gkn8bA',
   mapEmbed: 'https://maps.google.com/maps?q=33.5473298042147,130.43094711450982&hl=ja&z=17&output=embed',
 };
@@ -36,8 +38,9 @@ const NAV = [
     ],
   },
   {
-    id: 'activity', label: '教会の活動', path: 'hallelujah/',
+    id: 'activity', label: '教会の活動', path: 'activity/',
     children: [
+      { id: 'activity-top', label: '活動紹介',       path: 'activity/' },
       { id: 'hallelujah', label: 'ハレルヤ食堂',   path: 'hallelujah/' },
       { id: 'album',      label: 'フォトアルバム', path: 'album/' },
     ],
@@ -57,6 +60,12 @@ const OFFERING = {
   ],
   note: 'お振込みの際は、お名前の前に「献金」または用途（例：宣教献金）をご記入ください。',
 };
+
+/* 행사 예정 — 홈 「今後の予定」 의 기본값.
+   관리 화면 📅 行事予定 에 하나라도 등록하면 그쪽 내용이 대신 표시됩니다. 지난 날짜는 자동으로 숨겨짐 */
+const EVENTS = [
+  { date: '2026-12-06', title: '聖日礼拝・聖餐式', note: '' },
+];
 
 /* 예배·집회 시간표 — 홈과 礼拝・集会 페이지에서 공통 사용
    type: sunday | weekday | morning (배지 색상 구분) */
